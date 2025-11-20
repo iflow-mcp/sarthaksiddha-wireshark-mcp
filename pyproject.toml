@@ -3,27 +3,33 @@ requires = ["setuptools>=42", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "wireshark-mcp"
+name = "iflow-mcp_wireshark-mcp"
 version = "0.1.0"
 description = "Wireshark Model Context Protocol for AI assistants like Claude"
 readme = "README.md"
 authors = [
     {name = "Sarthak Siddha", email = "your.email@example.com"}
 ]
-license = {text = "MIT"}
+license = "MIT"
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = [
     "pyshark>=0.6.0",
     "scapy>=2.5.0",
     "pydantic>=2.0.0",
     "rich>=12.0.0",
-    "fastmcp>=0.4.0",
+    "fastmcp>=2.13.0",
 ]
+
+[project.scripts]
+wireshark-mcp = "mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["wireshark_mcp*"]
+exclude = ["web_interface*", "docs*", "examples*", "scripts*"]
 
 [project.optional-dependencies]
 dev = [
